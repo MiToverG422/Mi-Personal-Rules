@@ -1,0 +1,5 @@
+# NAME: SupercellCN
+# DESC: Supercell 国服平台
+# OUTBOUND: direct
+HOST-SUFFIX,supercellgame.cn,SupercellCN
+HOST-SUFFIX,supercellsupport.cn,SupercellCN

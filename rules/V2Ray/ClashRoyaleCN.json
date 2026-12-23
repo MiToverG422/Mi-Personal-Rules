@@ -1,0 +1,11 @@
+[
+  {
+    "type": "field",
+    "domain": [
+      "domain:cr-cdn.supercellgame.cn",
+      "domain:clashroyaleapp.cn",
+      "full:clashroyale.qq.com"
+    ],
+    "outboundTag": "direct"
+  }
+]

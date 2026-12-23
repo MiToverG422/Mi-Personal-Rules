@@ -1,0 +1,6 @@
+# NAME: SupercellCN
+# DESC: Supercell 国服平台
+# OUTBOUND: direct
+domain_suffix_set:
+  - supercellgame.cn
+  - supercellsupport.cn

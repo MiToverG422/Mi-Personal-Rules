@@ -1,0 +1,8 @@
+# NAME: ClashRoyaleCN
+# DESC: 皇室战争国服
+# OUTBOUND: direct
+domain_set:
+  - clashroyale.qq.com
+domain_suffix_set:
+  - cr-cdn.supercellgame.cn
+  - clashroyaleapp.cn

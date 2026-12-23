@@ -1,0 +1,10 @@
+[
+  {
+    "type": "field",
+    "domain": [
+      "domain:supercellgame.cn",
+      "domain:supercellsupport.cn"
+    ],
+    "outboundTag": "direct"
+  }
+]

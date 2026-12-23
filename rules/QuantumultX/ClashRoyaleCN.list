@@ -1,0 +1,6 @@
+# NAME: ClashRoyaleCN
+# DESC: 皇室战争国服
+# OUTBOUND: direct
+HOST-SUFFIX,cr-cdn.supercellgame.cn,ClashRoyaleCN
+HOST-SUFFIX,clashroyaleapp.cn,ClashRoyaleCN
+HOST,clashroyale.qq.com,ClashRoyaleCN
