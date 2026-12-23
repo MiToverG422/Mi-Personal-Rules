@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "domain": [
+        "ef-webview.gryphline.com"
+      ]
+    },
+    {
+      "domain_suffix": [
+        "beyond.hg-cdn.com"
+      ]
+    }
+  ]
+}

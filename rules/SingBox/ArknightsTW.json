@@ -2,8 +2,13 @@
   "version": 1,
   "rules": [
     {
+      "domain": [
+        "ak-gs-tw.gryphline.com",
+        "ak-webview-tw.gryphline.com"
+      ]
+    },
+    {
       "domain_suffix": [
-        "gryphline.com",
         "ak-tw.hg-cdn.com"
       ]
     }

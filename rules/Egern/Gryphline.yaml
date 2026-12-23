@@ -1,0 +1,5 @@
+# NAME: Gryphline
+# DESC: 鹰角海外 GRYPHLINE 平台
+domain_suffix_set:
+  - gryphline.com
+  - web-static.hg-cdn.com

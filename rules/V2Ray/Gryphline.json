@@ -1,0 +1,10 @@
+[
+  {
+    "type": "field",
+    "domain": [
+      "domain:gryphline.com",
+      "domain:web-static.hg-cdn.com"
+    ],
+    "outboundTag": "proxy"
+  }
+]

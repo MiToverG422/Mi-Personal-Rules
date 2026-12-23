@@ -1,4 +1,5 @@
 # NAME: ArknightsTW
-# DESC: 明日方舟台服 (GRYPHLINE / 繁中服)
-DOMAIN-SUFFIX,gryphline.com
+# DESC: 明日方舟台服
+DOMAIN,ak-gs-tw.gryphline.com
+DOMAIN,ak-webview-tw.gryphline.com
 DOMAIN-SUFFIX,ak-tw.hg-cdn.com

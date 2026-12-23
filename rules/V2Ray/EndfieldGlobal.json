@@ -1,0 +1,10 @@
+[
+  {
+    "type": "field",
+    "domain": [
+      "domain:beyond.hg-cdn.com",
+      "full:ef-webview.gryphline.com"
+    ],
+    "outboundTag": "proxy"
+  }
+]

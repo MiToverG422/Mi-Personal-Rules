@@ -1,0 +1,6 @@
+# NAME: EndfieldGlobal
+# DESC: 明日方舟：终末地国际服
+domain_set:
+  - ef-webview.gryphline.com
+domain_suffix_set:
+  - beyond.hg-cdn.com

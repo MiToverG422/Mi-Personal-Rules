@@ -2,7 +2,8 @@
   {
     "type": "field",
     "domain": [
-      "domain:gryphline.com",
+      "full:ak-gs-tw.gryphline.com",
+      "full:ak-webview-tw.gryphline.com",
       "domain:ak-tw.hg-cdn.com"
     ],
     "outboundTag": "proxy"
