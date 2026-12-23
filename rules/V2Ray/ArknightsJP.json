@@ -3,7 +3,8 @@
     "type": "field",
     "domain": [
       "domain:arknights.jp",
-      "domain:ark-jp-static-online.yo-star.com"
+      "domain:ark-jp-static-online.yo-star.com",
+      "full:launcher-pkg-ark-jp.yo-star.com"
     ],
     "outboundTag": "proxy"
   }

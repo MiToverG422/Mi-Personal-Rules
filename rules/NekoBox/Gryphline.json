@@ -4,7 +4,9 @@
     {
       "domain_suffix": [
         "gryphline.com",
-        "web-static.hg-cdn.com"
+        "web-static.hg-cdn.com",
+        "launcher.hg-cdn.com",
+        "gl-utils-public.hg-cdn.com"
       ]
     }
   ]

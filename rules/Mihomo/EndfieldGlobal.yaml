@@ -1,5 +1,6 @@
 # NAME: EndfieldGlobal
 # DESC: 明日方舟：终末地国际服
 payload:
-  - DOMAIN-SUFFIX,beyond.hg-cdn.com
+  - DOMAIN,endfield.gryphline.com
   - DOMAIN,ef-webview.gryphline.com
+  - DOMAIN-SUFFIX,beyond.hg-cdn.com

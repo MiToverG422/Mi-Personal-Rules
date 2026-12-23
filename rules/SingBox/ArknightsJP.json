@@ -2,6 +2,11 @@
   "version": 1,
   "rules": [
     {
+      "domain": [
+        "launcher-pkg-ark-jp.yo-star.com"
+      ]
+    },
+    {
       "domain_suffix": [
         "arknights.jp",
         "ark-jp-static-online.yo-star.com"

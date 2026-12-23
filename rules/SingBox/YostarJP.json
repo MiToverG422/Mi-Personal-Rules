@@ -5,6 +5,11 @@
       "domain": [
         "jp-sdk-api.yostarplat.com"
       ]
+    },
+    {
+      "domain_suffix": [
+        "yostar.co.jp"
+      ]
     }
   ]
 }

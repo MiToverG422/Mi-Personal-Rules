@@ -2,3 +2,5 @@
 # DESC: 悠星日服
 domain_set:
   - jp-sdk-api.yostarplat.com
+domain_suffix_set:
+  - yostar.co.jp

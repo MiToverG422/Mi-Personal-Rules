@@ -2,6 +2,7 @@
   {
     "type": "field",
     "domain": [
+      "domain:yostar.co.jp",
       "full:jp-sdk-api.yostarplat.com"
     ],
     "outboundTag": "proxy"

@@ -3,7 +3,9 @@
     "type": "field",
     "domain": [
       "domain:gryphline.com",
-      "domain:web-static.hg-cdn.com"
+      "domain:web-static.hg-cdn.com",
+      "domain:launcher.hg-cdn.com",
+      "domain:gl-utils-public.hg-cdn.com"
     ],
     "outboundTag": "proxy"
   }

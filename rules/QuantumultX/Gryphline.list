@@ -2,3 +2,5 @@
 # DESC: 鹰角海外 GRYPHLINE 平台
 HOST-SUFFIX,gryphline.com,Gryphline
 HOST-SUFFIX,web-static.hg-cdn.com,Gryphline
+HOST-SUFFIX,launcher.hg-cdn.com,Gryphline
+HOST-SUFFIX,gl-utils-public.hg-cdn.com,Gryphline

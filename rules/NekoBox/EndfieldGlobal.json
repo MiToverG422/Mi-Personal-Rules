@@ -3,6 +3,7 @@
   "rules": [
     {
       "domain": [
+        "endfield.gryphline.com",
         "ef-webview.gryphline.com"
       ]
     },

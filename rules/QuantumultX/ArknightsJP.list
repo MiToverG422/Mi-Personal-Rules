@@ -1,4 +1,5 @@
 # NAME: ArknightsJP
-# DESC: 明日方舟日服 (Yostar / 日服专属)
+# DESC: 明日方舟日服
 HOST-SUFFIX,arknights.jp,ArknightsJP
 HOST-SUFFIX,ark-jp-static-online.yo-star.com,ArknightsJP
+HOST,launcher-pkg-ark-jp.yo-star.com,ArknightsJP

@@ -1,4 +1,5 @@
 # NAME: YostarJP
 # DESC: 悠星日服
 payload:
+  - DOMAIN-SUFFIX,yostar.co.jp
   - DOMAIN,jp-sdk-api.yostarplat.com

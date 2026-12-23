@@ -3,3 +3,5 @@
 payload:
   - DOMAIN-SUFFIX,gryphline.com
   - DOMAIN-SUFFIX,web-static.hg-cdn.com
+  - DOMAIN-SUFFIX,launcher.hg-cdn.com
+  - DOMAIN-SUFFIX,gl-utils-public.hg-cdn.com
