@@ -3,16 +3,38 @@
 
 from __future__ import annotations
 
+import argparse
 import json
+import shutil
+import subprocess
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE_DIR = ROOT / "source"
 RULES_DIR = ROOT / "rules"
+README_PATH = ROOT / "README.md"
+
+TABLE_START = "<!-- RULES_TABLE_START -->"
+TABLE_END = "<!-- RULES_TABLE_END -->"
 
 CLASSICAL_CLIENTS = ("Loon", "Surge", "Shadowrocket", "Surfboard")
 YAML_PAYLOAD_CLIENTS = ("Clash", "Mihomo", "Stash")
 SINGBOX_CLIENTS = ("SingBox", "NekoBox")
+
+VALID_RULE_TYPES = {
+    "DOMAIN",
+    "DOMAIN-SUFFIX",
+    "DOMAIN-KEYWORD",
+    "DOMAIN-WILDCARD",
+    "DOMAIN-REGEX",
+    "IP-CIDR",
+    "IP-CIDR6",
+    "IP-ASN",
+    "USER-AGENT",
+    "URL-REGEX",
+    "PROCESS-NAME",
+}
 
 QX_TYPE_MAP = {
     "DOMAIN": "HOST",
@@ -31,7 +53,9 @@ def parse_source(path: Path) -> tuple[list[str], list[tuple[str, str, list[str]]
     seen: set[tuple[str, str]] = set()
     in_header = True
 
-    for raw in path.read_text(encoding="utf-8").splitlines():
+    for lineno, raw in enumerate(
+        path.read_text(encoding="utf-8").splitlines(), start=1
+    ):
         line = raw.strip()
         if not line:
             in_header = False
@@ -42,11 +66,26 @@ def parse_source(path: Path) -> tuple[list[str], list[tuple[str, str, list[str]]
             continue
         in_header = False
         parts = [p.strip() for p in line.split(",")]
-        if len(parts) < 2:
-            continue
+        if len(parts) < 2 or not parts[0] or not parts[1]:
+            raise ValueError(f"{path.name}:{lineno}: invalid rule syntax: {raw!r}")
         rtype = parts[0].upper()
+        if rtype not in VALID_RULE_TYPES:
+            raise ValueError(
+                f"{path.name}:{lineno}: unsupported rule type {rtype!r}"
+            )
         value = parts[1]
         extras = [p for p in parts[2:] if p]
+        if rtype.startswith("DOMAIN") and extras:
+            raise ValueError(
+                f"{path.name}:{lineno}: unexpected extra field(s) {extras!r} "
+                f"(do not put policy names inside source/*.list)"
+            )
+        if rtype.startswith("IP-") and any(
+            e.lower() != "no-resolve" for e in extras
+        ):
+            raise ValueError(
+                f"{path.name}:{lineno}: unexpected IP extra field(s) {extras!r}"
+            )
         key = (rtype, value)
         if key in seen:
             continue
@@ -56,19 +95,30 @@ def parse_source(path: Path) -> tuple[list[str], list[tuple[str, str, list[str]]
     return headers, entries
 
 
-def detect_outbound(name: str, headers: list[str]) -> str:
+def extract_meta(name: str, headers: list[str]) -> tuple[str, str]:
+    desc = ""
+    outbound = ""
     for h in headers:
-        lower = h.lower()
-        if lower.startswith("# outbound:"):
-            val = lower.split(":", 1)[1].strip()
-            if val in {"direct", "block", "proxy"}:
-                return val
-    lname = name.lower()
-    if "direct" in lname:
-        return "direct"
-    if "reject" in lname or "block" in lname:
-        return "block"
-    return "proxy"
+        if ":" not in h:
+            continue
+        k, v = h.lstrip("#").split(":", 1)
+        key = k.strip().lower()
+        val = v.strip()
+        if key == "desc":
+            desc = val
+        elif key == "outbound" and val.lower() in {"direct", "block", "proxy"}:
+            outbound = val.lower()
+
+    if not outbound:
+        lname = name.lower()
+        if "direct" in lname:
+            outbound = "direct"
+        elif "reject" in lname or "block" in lname:
+            outbound = "block"
+        else:
+            outbound = "proxy"
+
+    return desc, outbound
 
 
 def format_classical(
@@ -116,17 +166,25 @@ def format_egern(
         "domain_set": [],
         "domain_suffix_set": [],
         "domain_keyword_set": [],
+        "domain_wildcard_set": [],
+        "domain_regex_set": [],
         "ip_cidr_set": [],
         "ip_cidr6_set": [],
         "asn_set": [],
+        "url_regex_set": [],
+        "user_agent_set": [],
     }
     key_map = {
         "DOMAIN": "domain_set",
         "DOMAIN-SUFFIX": "domain_suffix_set",
         "DOMAIN-KEYWORD": "domain_keyword_set",
+        "DOMAIN-WILDCARD": "domain_wildcard_set",
+        "DOMAIN-REGEX": "domain_regex_set",
         "IP-CIDR": "ip_cidr_set",
         "IP-CIDR6": "ip_cidr6_set",
         "IP-ASN": "asn_set",
+        "URL-REGEX": "url_regex_set",
+        "USER-AGENT": "user_agent_set",
     }
     for rtype, value, _ in entries:
         target = key_map.get(rtype)
@@ -148,14 +206,18 @@ def format_singbox(entries: list[tuple[str, str, list[str]]]) -> str:
         "domain": [],
         "domain_suffix": [],
         "domain_keyword": [],
+        "domain_regex": [],
         "ip_cidr": [],
+        "process_name": [],
     }
     key_map = {
         "DOMAIN": "domain",
         "DOMAIN-SUFFIX": "domain_suffix",
         "DOMAIN-KEYWORD": "domain_keyword",
+        "DOMAIN-REGEX": "domain_regex",
         "IP-CIDR": "ip_cidr",
         "IP-CIDR6": "ip_cidr",
+        "PROCESS-NAME": "process_name",
     }
     for rtype, value, _ in entries:
         target = key_map.get(rtype)
@@ -172,10 +234,8 @@ def format_singbox(entries: list[tuple[str, str, list[str]]]) -> str:
 
 
 def format_v2ray(
-    name: str, headers: list[str], entries: list[tuple[str, str, list[str]]]
+    outbound: str, entries: list[tuple[str, str, list[str]]]
 ) -> str:
-    outbound = detect_outbound(name, headers)
-
     domains: list[str] = []
     ips: list[str] = []
     for rtype, value, _ in entries:
@@ -186,6 +246,8 @@ def format_v2ray(
         elif rtype == "DOMAIN-KEYWORD":
             # Plaintext without prefix is official V2Ray/Xray substring matching.
             domains.append(value)
+        elif rtype == "DOMAIN-REGEX":
+            domains.append(f"regexp:{value}")
         elif rtype in {"IP-CIDR", "IP-CIDR6"}:
             ips.append(value)
 
@@ -216,39 +278,151 @@ def write_utf8(path: Path, content: str) -> None:
         f.write(content)
 
 
-def build_all() -> int:
-    count = 0
+def compile_srs(sing_box_bin: str, json_path: Path, srs_path: Path) -> None:
+    srs_path.parent.mkdir(parents=True, exist_ok=True)
+    subprocess.run(
+        [sing_box_bin, "rule-set", "compile", "--output", str(srs_path), str(json_path)],
+        check=True,
+    )
+
+
+def update_readme(summary: list[tuple[str, str, str, int, str]]) -> None:
+    if not README_PATH.exists():
+        return
+    content = README_PATH.read_text(encoding="utf-8")
+    if TABLE_START not in content or TABLE_END not in content:
+        return
+
+    policy_label = {
+        "direct": "`DIRECT`（直连）",
+        "block": "`REJECT`（拦截）",
+        "proxy": "代理 / 对应地区节点",
+    }
+
+    lines = [
+        TABLE_START,
+        "| 规则名 | 说明 | 推荐策略 | 条数 | 源文件 |",
+        "| :--- | :--- | :--- | :---: | :--- |",
+    ]
+    for name, desc, outbound, count, rel_posix in summary:
+        lines.append(
+            f"| `{name}` | {desc or '-'} | {policy_label[outbound]} | {count} | [{name}.list](source/{rel_posix}) |"
+        )
+    lines.append(TABLE_END)
+
+    before = content.split(TABLE_START, 1)[0]
+    after = content.split(TABLE_END, 1)[1]
+    updated = before + "\n".join(lines) + after
+    write_utf8(README_PATH, updated)
+
+
+def cleanup_orphans(generated: set[Path], has_sing_box: bool) -> int:
+    removed = 0
+    if not RULES_DIR.exists():
+        return 0
+    for existing in sorted(RULES_DIR.rglob("*")):
+        if not existing.is_file() or existing.name == ".gitkeep":
+            continue
+        resolved = existing.resolve()
+        if resolved in generated:
+            continue
+        # Keep existing .srs locally when sing-box isn't installed if its .json is still valid.
+        if not has_sing_box and existing.suffix == ".srs":
+            if existing.with_suffix(".json").resolve() in generated:
+                continue
+        existing.unlink()
+        removed += 1
+        print(f"Removed stale file: {existing.relative_to(ROOT)}")
+
+    # Prune empty directories under rules/
+    for d in sorted(RULES_DIR.rglob("*"), reverse=True):
+        if d.is_dir() and not any(d.iterdir()):
+            d.rmdir()
+
+    return removed
+
+
+def build_all(require_srs: bool = False) -> int:
+    sing_box_bin = shutil.which("sing-box")
+    if require_srs and not sing_box_bin:
+        raise RuntimeError(
+            "--require-srs was specified, but `sing-box` was not found in PATH"
+        )
+
+    generated: set[Path] = set()
+    summary: list[tuple[str, str, str, int, str]] = []
+
     for src in sorted(SOURCE_DIR.rglob("*.list")):
         rel_dir = src.parent.relative_to(SOURCE_DIR)
+        rel_posix = src.relative_to(SOURCE_DIR).as_posix()
         name = src.stem
         headers, entries = parse_source(src)
+        desc, outbound = extract_meta(name, headers)
 
         classical = format_classical(headers, entries)
         for client in CLASSICAL_CLIENTS:
-            write_utf8(RULES_DIR / client / rel_dir / f"{name}.list", classical)
+            out = RULES_DIR / client / rel_dir / f"{name}.list"
+            write_utf8(out, classical)
+            generated.add(out.resolve())
 
         qx = format_quantumultx(name, headers, entries)
-        write_utf8(RULES_DIR / "QuantumultX" / rel_dir / f"{name}.list", qx)
+        out_qx = RULES_DIR / "QuantumultX" / rel_dir / f"{name}.list"
+        write_utf8(out_qx, qx)
+        generated.add(out_qx.resolve())
 
         yaml_payload = format_yaml_payload(headers, entries)
         for client in YAML_PAYLOAD_CLIENTS:
-            write_utf8(RULES_DIR / client / rel_dir / f"{name}.yaml", yaml_payload)
+            out = RULES_DIR / client / rel_dir / f"{name}.yaml"
+            write_utf8(out, yaml_payload)
+            generated.add(out.resolve())
 
         egern = format_egern(headers, entries)
-        write_utf8(RULES_DIR / "Egern" / rel_dir / f"{name}.yaml", egern)
+        out_egern = RULES_DIR / "Egern" / rel_dir / f"{name}.yaml"
+        write_utf8(out_egern, egern)
+        generated.add(out_egern.resolve())
 
         singbox = format_singbox(entries)
         for client in SINGBOX_CLIENTS:
-            write_utf8(RULES_DIR / client / rel_dir / f"{name}.json", singbox)
+            out_json = RULES_DIR / client / rel_dir / f"{name}.json"
+            write_utf8(out_json, singbox)
+            generated.add(out_json.resolve())
+            if sing_box_bin:
+                out_srs = RULES_DIR / client / rel_dir / f"{name}.srs"
+                compile_srs(sing_box_bin, out_json, out_srs)
+                generated.add(out_srs.resolve())
 
-        v2ray = format_v2ray(name, headers, entries)
-        write_utf8(RULES_DIR / "V2Ray" / rel_dir / f"{name}.json", v2ray)
+        v2ray = format_v2ray(outbound, entries)
+        out_v2ray = RULES_DIR / "V2Ray" / rel_dir / f"{name}.json"
+        write_utf8(out_v2ray, v2ray)
+        generated.add(out_v2ray.resolve())
 
-        count += 1
-        print(f"Built {name} ({len(entries)} rules)")
-    return count
+        summary.append((name, desc, outbound, len(entries), rel_posix))
+        print(f"Built {name} ({len(entries)} rules, outbound={outbound})")
+
+    removed = cleanup_orphans(generated, has_sing_box=bool(sing_box_bin))
+    update_readme(summary)
+
+    if sing_box_bin:
+        print(f"Compiled .srs binaries using: {sing_box_bin}")
+    else:
+        print("Note: `sing-box` not found locally; skipped .srs compilation (handled by GitHub Actions).")
+    if removed:
+        print(f"Cleaned up {removed} stale file(s).")
+    return len(summary)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Build cross-platform proxy rules.")
+    parser.add_argument(
+        "--require-srs",
+        action="store_true",
+        help="Fail if sing-box binary is unavailable for .srs compilation.",
+    )
+    args = parser.parse_args()
+    total = build_all(require_srs=args.require_srs)
+    print(f"Done. Generated client rules for {total} source file(s).")
+    return 0
 
 
 if __name__ == "__main__":
-    total = build_all()
-    print(f"Done. Generated client rules for {total} source file(s).")
+    sys.exit(main())
