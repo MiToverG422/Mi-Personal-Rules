@@ -56,6 +56,21 @@ def parse_source(path: Path) -> tuple[list[str], list[tuple[str, str, list[str]]
     return headers, entries
 
 
+def detect_outbound(name: str, headers: list[str]) -> str:
+    for h in headers:
+        lower = h.lower()
+        if lower.startswith("# outbound:"):
+            val = lower.split(":", 1)[1].strip()
+            if val in {"direct", "block", "proxy"}:
+                return val
+    lname = name.lower()
+    if "direct" in lname:
+        return "direct"
+    if "reject" in lname or "block" in lname:
+        return "block"
+    return "proxy"
+
+
 def format_classical(
     headers: list[str], entries: list[tuple[str, str, list[str]]]
 ) -> str:
@@ -157,13 +172,9 @@ def format_singbox(entries: list[tuple[str, str, list[str]]]) -> str:
 
 
 def format_v2ray(
-    category: str, entries: list[tuple[str, str, list[str]]]
+    name: str, headers: list[str], entries: list[tuple[str, str, list[str]]]
 ) -> str:
-    outbound_map = {
-        "direct": "direct",
-        "reject": "block",
-    }
-    outbound = outbound_map.get(category.lower(), "proxy")
+    outbound = detect_outbound(name, headers)
 
     domains: list[str] = []
     ips: list[str] = []
@@ -230,11 +241,11 @@ def build_all() -> int:
         for client in SINGBOX_CLIENTS:
             write_utf8(RULES_DIR / client / rel_dir / f"{name}.json", singbox)
 
-        v2ray = format_v2ray(rel_dir.parts[0] if rel_dir.parts else "app", entries)
+        v2ray = format_v2ray(name, headers, entries)
         write_utf8(RULES_DIR / "V2Ray" / rel_dir / f"{name}.json", v2ray)
 
         count += 1
-        print(f"Built {rel_dir / name} ({len(entries)} rules)")
+        print(f"Built {name} ({len(entries)} rules)")
     return count
 
 
