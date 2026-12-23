@@ -1,0 +1,10 @@
+[
+  {
+    "type": "field",
+    "domain": [
+      "domain:silverpalacegame.com",
+      "domain:elementagames.com"
+    ],
+    "outboundTag": "proxy"
+  }
+]
