@@ -129,7 +129,12 @@ def format_egern(
 
 
 def format_singbox(entries: list[tuple[str, str, list[str]]]) -> str:
-    rule_obj: dict[str, list[str]] = {}
+    buckets: dict[str, list[str]] = {
+        "domain": [],
+        "domain_suffix": [],
+        "domain_keyword": [],
+        "ip_cidr": [],
+    }
     key_map = {
         "DOMAIN": "domain",
         "DOMAIN-SUFFIX": "domain_suffix",
@@ -140,27 +145,58 @@ def format_singbox(entries: list[tuple[str, str, list[str]]]) -> str:
     for rtype, value, _ in entries:
         target = key_map.get(rtype)
         if target:
-            rule_obj.setdefault(target, []).append(value)
+            buckets[target].append(value)
 
+    # Separate rule objects inside `rules` evaluate as logical OR in sing-box.
+    rules = [{key: values} for key, values in buckets.items() if values]
     data = {
-        "version": 2,
-        "rules": [rule_obj] if rule_obj else [],
+        "version": 1,
+        "rules": rules,
     }
     return json.dumps(data, ensure_ascii=False, indent=2) + "\n"
 
 
-def format_v2ray(entries: list[tuple[str, str, list[str]]]) -> str:
-    lines: list[str] = []
+def format_v2ray(
+    category: str, entries: list[tuple[str, str, list[str]]]
+) -> str:
+    outbound_map = {
+        "direct": "direct",
+        "reject": "block",
+    }
+    outbound = outbound_map.get(category.lower(), "proxy")
+
+    domains: list[str] = []
+    ips: list[str] = []
     for rtype, value, _ in entries:
         if rtype == "DOMAIN":
-            lines.append(f"full:{value}")
+            domains.append(f"full:{value}")
         elif rtype == "DOMAIN-SUFFIX":
-            lines.append(f"domain:{value}")
+            domains.append(f"domain:{value}")
         elif rtype == "DOMAIN-KEYWORD":
-            lines.append(f"keyword:{value}")
+            # Plaintext without prefix is official V2Ray/Xray substring matching.
+            domains.append(value)
         elif rtype in {"IP-CIDR", "IP-CIDR6"}:
-            lines.append(value)
-    return "\n".join(lines) + "\n"
+            ips.append(value)
+
+    # Separate domain and ip rule objects so they match as OR instead of AND.
+    rules: list[dict[str, object]] = []
+    if domains:
+        rules.append(
+            {
+                "type": "field",
+                "domain": domains,
+                "outboundTag": outbound,
+            }
+        )
+    if ips:
+        rules.append(
+            {
+                "type": "field",
+                "ip": ips,
+                "outboundTag": outbound,
+            }
+        )
+    return json.dumps(rules, ensure_ascii=False, indent=2) + "\n"
 
 
 def write_utf8(path: Path, content: str) -> None:
@@ -194,8 +230,8 @@ def build_all() -> int:
         for client in SINGBOX_CLIENTS:
             write_utf8(RULES_DIR / client / rel_dir / f"{name}.json", singbox)
 
-        v2ray = format_v2ray(entries)
-        write_utf8(RULES_DIR / "V2Ray" / rel_dir / f"{name}.txt", v2ray)
+        v2ray = format_v2ray(rel_dir.parts[0] if rel_dir.parts else "app", entries)
+        write_utf8(RULES_DIR / "V2Ray" / rel_dir / f"{name}.json", v2ray)
 
         count += 1
         print(f"Built {rel_dir / name} ({len(entries)} rules)")
