@@ -1,0 +1,6 @@
+# NAME: SilverPalaceCN
+# DESC: 白银之城国服
+# OUTBOUND: direct
+payload:
+  - DOMAIN-SUFFIX,silverpalace.cn
+  - DOMAIN,silverpalace.leyuansu.com

@@ -1,0 +1,10 @@
+[
+  {
+    "type": "field",
+    "domain": [
+      "domain:silverpalace.cn",
+      "full:silverpalace.leyuansu.com"
+    ],
+    "outboundTag": "direct"
+  }
+]

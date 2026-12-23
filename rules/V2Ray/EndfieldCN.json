@@ -1,0 +1,11 @@
+[
+  {
+    "type": "field",
+    "domain": [
+      "full:endfield.hypergryph.com",
+      "full:ef-webview.hypergryph.com",
+      "domain:beyond.hycdn.cn"
+    ],
+    "outboundTag": "direct"
+  }
+]

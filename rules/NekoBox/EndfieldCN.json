@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "domain": [
+        "endfield.hypergryph.com",
+        "ef-webview.hypergryph.com"
+      ]
+    },
+    {
+      "domain_suffix": [
+        "beyond.hycdn.cn"
+      ]
+    }
+  ]
+}

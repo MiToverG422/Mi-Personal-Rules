@@ -1,0 +1,12 @@
+[
+  {
+    "type": "field",
+    "domain": [
+      "domain:hypergryph.com",
+      "domain:hypergryph.cn",
+      "domain:hypergryph.com.cn",
+      "domain:hycdn.cn"
+    ],
+    "outboundTag": "direct"
+  }
+]

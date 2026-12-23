@@ -1,0 +1,5 @@
+# NAME: Skland
+# DESC: 鹰角国服社区森空岛
+# OUTBOUND: direct
+HOST-SUFFIX,skland.com,Skland
+HOST-SUFFIX,bbs.hycdn.cn,Skland

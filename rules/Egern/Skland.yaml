@@ -1,0 +1,6 @@
+# NAME: Skland
+# DESC: 鹰角国服社区森空岛
+# OUTBOUND: direct
+domain_suffix_set:
+  - skland.com
+  - bbs.hycdn.cn

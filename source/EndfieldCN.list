@@ -1,0 +1,6 @@
+# NAME: EndfieldCN
+# DESC: 明日方舟：终末地国服
+# OUTBOUND: direct
+DOMAIN,endfield.hypergryph.com
+DOMAIN,ef-webview.hypergryph.com
+DOMAIN-SUFFIX,beyond.hycdn.cn

@@ -1,0 +1,5 @@
+# NAME: SilverPalaceCN
+# DESC: 白银之城国服
+# OUTBOUND: direct
+HOST-SUFFIX,silverpalace.cn,SilverPalaceCN
+HOST,silverpalace.leyuansu.com,SilverPalaceCN

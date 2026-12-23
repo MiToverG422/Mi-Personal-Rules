@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "domain": [
+        "ak.hypergryph.com",
+        "ak-conf.hypergryph.com",
+        "ak-gs-gf.hypergryph.com",
+        "ak-gs-b.hypergryph.com",
+        "ak-fs.hypergryph.com"
+      ]
+    },
+    {
+      "domain_suffix": [
+        "arknights.cn",
+        "ak.hycdn.cn"
+      ]
+    }
+  ]
+}

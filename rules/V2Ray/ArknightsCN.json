@@ -1,0 +1,15 @@
+[
+  {
+    "type": "field",
+    "domain": [
+      "domain:arknights.cn",
+      "full:ak.hypergryph.com",
+      "full:ak-conf.hypergryph.com",
+      "full:ak-gs-gf.hypergryph.com",
+      "full:ak-gs-b.hypergryph.com",
+      "full:ak-fs.hypergryph.com",
+      "domain:ak.hycdn.cn"
+    ],
+    "outboundTag": "direct"
+  }
+]

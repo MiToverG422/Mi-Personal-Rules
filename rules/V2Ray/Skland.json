@@ -1,0 +1,10 @@
+[
+  {
+    "type": "field",
+    "domain": [
+      "domain:skland.com",
+      "domain:bbs.hycdn.cn"
+    ],
+    "outboundTag": "direct"
+  }
+]

@@ -1,0 +1,7 @@
+# NAME: Hypergryph
+# DESC: 鹰角网络国服平台
+# OUTBOUND: direct
+HOST-SUFFIX,hypergryph.com,Hypergryph
+HOST-SUFFIX,hypergryph.cn,Hypergryph
+HOST-SUFFIX,hypergryph.com.cn,Hypergryph
+HOST-SUFFIX,hycdn.cn,Hypergryph

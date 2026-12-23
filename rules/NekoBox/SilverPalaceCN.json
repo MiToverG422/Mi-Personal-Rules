@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "domain": [
+        "silverpalace.leyuansu.com"
+      ]
+    },
+    {
+      "domain_suffix": [
+        "silverpalace.cn"
+      ]
+    }
+  ]
+}

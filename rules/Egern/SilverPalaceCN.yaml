@@ -1,0 +1,7 @@
+# NAME: SilverPalaceCN
+# DESC: 白银之城国服
+# OUTBOUND: direct
+domain_set:
+  - silverpalace.leyuansu.com
+domain_suffix_set:
+  - silverpalace.cn

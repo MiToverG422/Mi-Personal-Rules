@@ -1,0 +1,10 @@
+# NAME: ArknightsCN
+# DESC: 明日方舟国服
+# OUTBOUND: direct
+DOMAIN-SUFFIX,arknights.cn
+DOMAIN,ak.hypergryph.com
+DOMAIN,ak-conf.hypergryph.com
+DOMAIN,ak-gs-gf.hypergryph.com
+DOMAIN,ak-gs-b.hypergryph.com
+DOMAIN,ak-fs.hypergryph.com
+DOMAIN-SUFFIX,ak.hycdn.cn
