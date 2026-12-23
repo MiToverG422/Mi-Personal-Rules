@@ -1,0 +1,5 @@
+# NAME: ArknightsTW
+# DESC: 明日方舟台服 (GRYPHLINE / 繁中服)
+domain_suffix_set:
+  - gryphline.com
+  - ak-tw.hg-cdn.com
