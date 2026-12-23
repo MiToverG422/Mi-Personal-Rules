@@ -2,3 +2,4 @@
 # DESC: 明日方舟日服 (Yostar / 日服)
 HOST-SUFFIX,arknights.jp,ArknightsJP
 HOST-SUFFIX,ark-jp-static-online.yo-star.com,ArknightsJP
+HOST,jp-sdk-api.yostarplat.com,ArknightsJP

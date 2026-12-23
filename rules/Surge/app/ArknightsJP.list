@@ -2,3 +2,4 @@
 # DESC: 明日方舟日服 (Yostar / 日服)
 DOMAIN-SUFFIX,arknights.jp
 DOMAIN-SUFFIX,ark-jp-static-online.yo-star.com
+DOMAIN,jp-sdk-api.yostarplat.com

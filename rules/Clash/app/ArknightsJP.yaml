@@ -3,3 +3,4 @@
 payload:
   - DOMAIN-SUFFIX,arknights.jp
   - DOMAIN-SUFFIX,ark-jp-static-online.yo-star.com
+  - DOMAIN,jp-sdk-api.yostarplat.com
