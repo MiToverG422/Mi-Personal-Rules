@@ -1,0 +1,10 @@
+[
+  {
+    "type": "field",
+    "domain": [
+      "domain:arknights.jp",
+      "domain:ark-jp-static-online.yo-star.com"
+    ],
+    "outboundTag": "proxy"
+  }
+]
