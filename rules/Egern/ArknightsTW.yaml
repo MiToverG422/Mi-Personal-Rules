@@ -6,4 +6,5 @@ domain_set:
   - ak-gs-tw.gryphline.com
   - ak-webview-tw.gryphline.com
 domain_suffix_set:
+  - arknights.tw
   - ak-tw.hg-cdn.com

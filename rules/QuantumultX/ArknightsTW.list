@@ -1,5 +1,6 @@
 # NAME: ArknightsTW
 # DESC: 明日方舟台服
+HOST-SUFFIX,arknights.tw,ArknightsTW
 HOST,ak.gryphline.com,ArknightsTW
 HOST,ak-conf-tw.gryphline.com,ArknightsTW
 HOST,ak-gs-tw.gryphline.com,ArknightsTW
