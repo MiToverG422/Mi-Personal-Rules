@@ -1,0 +1,9 @@
+[
+  {
+    "type": "field",
+    "domain": [
+      "full:jp-sdk-api.yostarplat.com"
+    ],
+    "outboundTag": "proxy"
+  }
+]

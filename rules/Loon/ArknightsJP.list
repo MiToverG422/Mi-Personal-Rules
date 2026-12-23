@@ -1,5 +1,4 @@
 # NAME: ArknightsJP
-# DESC: 明日方舟日服 (Yostar / 日服)
+# DESC: 明日方舟日服 (Yostar / 日服专属)
 DOMAIN-SUFFIX,arknights.jp
 DOMAIN-SUFFIX,ark-jp-static-online.yo-star.com
-DOMAIN,jp-sdk-api.yostarplat.com

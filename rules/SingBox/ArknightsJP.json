@@ -2,11 +2,6 @@
   "version": 1,
   "rules": [
     {
-      "domain": [
-        "jp-sdk-api.yostarplat.com"
-      ]
-    },
-    {
       "domain_suffix": [
         "arknights.jp",
         "ark-jp-static-online.yo-star.com"

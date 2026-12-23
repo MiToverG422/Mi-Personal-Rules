@@ -1,7 +1,5 @@
 # NAME: ArknightsJP
-# DESC: 明日方舟日服 (Yostar / 日服)
-domain_set:
-  - jp-sdk-api.yostarplat.com
+# DESC: 明日方舟日服 (Yostar / 日服专属)
 domain_suffix_set:
   - arknights.jp
   - ark-jp-static-online.yo-star.com
