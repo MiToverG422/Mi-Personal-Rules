@@ -3,6 +3,8 @@
   "rules": [
     {
       "domain": [
+        "ak.gryphline.com",
+        "ak-conf-tw.gryphline.com",
         "ak-gs-tw.gryphline.com",
         "ak-webview-tw.gryphline.com"
       ]

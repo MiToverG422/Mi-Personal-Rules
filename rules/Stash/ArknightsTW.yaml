@@ -1,6 +1,8 @@
 # NAME: ArknightsTW
 # DESC: 明日方舟台服
 payload:
+  - DOMAIN,ak.gryphline.com
+  - DOMAIN,ak-conf-tw.gryphline.com
   - DOMAIN,ak-gs-tw.gryphline.com
   - DOMAIN,ak-webview-tw.gryphline.com
   - DOMAIN-SUFFIX,ak-tw.hg-cdn.com

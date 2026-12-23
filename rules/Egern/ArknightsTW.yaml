@@ -1,6 +1,8 @@
 # NAME: ArknightsTW
 # DESC: 明日方舟台服
 domain_set:
+  - ak.gryphline.com
+  - ak-conf-tw.gryphline.com
   - ak-gs-tw.gryphline.com
   - ak-webview-tw.gryphline.com
 domain_suffix_set:
