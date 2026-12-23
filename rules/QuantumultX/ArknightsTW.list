@@ -1,8 +1,15 @@
 # NAME: ArknightsTW
 # DESC: 明日方舟台服
+
+# 台服早期独立官网域名
 HOST-SUFFIX,arknights.tw,ArknightsTW
+# 台服官网、网页储值、礼包兑换与寻访查询
 HOST,ak.gryphline.com,ArknightsTW
+# 台服客户端配置与版本检查接口
 HOST,ak-conf-tw.gryphline.com,ArknightsTW
+# 台服游戏主服务器
 HOST,ak-gs-tw.gryphline.com,ArknightsTW
+# 台服游戏内公告与活动 WebView
 HOST,ak-webview-tw.gryphline.com,ArknightsTW
+# 台服热更新与资源包 CDN
 HOST-SUFFIX,ak-tw.hg-cdn.com,ArknightsTW

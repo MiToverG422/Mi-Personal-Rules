@@ -1,7 +1,10 @@
 # NAME: Hypergryph
 # DESC: 鹰角网络国服平台
 # OUTBOUND: direct
+
+# 鹰角网络国服主域（通行证、登录 SDK、官网与启动器）
 HOST-SUFFIX,hypergryph.com,Hypergryph
 HOST-SUFFIX,hypergryph.cn,Hypergryph
 HOST-SUFFIX,hypergryph.com.cn,Hypergryph
+# 鹰角网络国服通用资源与更新包 CDN
 HOST-SUFFIX,hycdn.cn,Hypergryph

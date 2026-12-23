@@ -1,6 +1,11 @@
 # NAME: Gryphline
 # DESC: 鹰角海外 GRYPHLINE 平台
+
+# 鹰角海外主域（通行证 as / 登录 SDK u8 / 启动器 launcher / 通知与配置）
 DOMAIN-SUFFIX,gryphline.com
+# 海外活动页与前端静态资源 CDN
 DOMAIN-SUFFIX,web-static.hg-cdn.com
+# PC 端 GRYPHLINK 启动器更新 CDN
 DOMAIN-SUFFIX,launcher.hg-cdn.com
+# 鹰角海外公共补丁与工具分发 CDN
 DOMAIN-SUFFIX,gl-utils-public.hg-cdn.com

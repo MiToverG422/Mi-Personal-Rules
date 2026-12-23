@@ -1,9 +1,15 @@
 # NAME: ArknightsTW
 # DESC: 明日方舟台服
 payload:
+  # 台服早期独立官网域名
   - DOMAIN-SUFFIX,arknights.tw
+  # 台服官网、网页储值、礼包兑换与寻访查询
   - DOMAIN,ak.gryphline.com
+  # 台服客户端配置与版本检查接口
   - DOMAIN,ak-conf-tw.gryphline.com
+  # 台服游戏主服务器
   - DOMAIN,ak-gs-tw.gryphline.com
+  # 台服游戏内公告与活动 WebView
   - DOMAIN,ak-webview-tw.gryphline.com
+  # 台服热更新与资源包 CDN
   - DOMAIN-SUFFIX,ak-tw.hg-cdn.com

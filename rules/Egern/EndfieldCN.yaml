@@ -2,7 +2,10 @@
 # DESC: 明日方舟：终末地国服
 # OUTBOUND: direct
 domain_set:
+  # 终末地国服官网
   - endfield.hypergryph.com
+  # 终末地国服游戏内公告与活动 WebView
   - ef-webview.hypergryph.com
 domain_suffix_set:
+  # 终末地国服资源包与静态资源 CDN
   - beyond.hycdn.cn

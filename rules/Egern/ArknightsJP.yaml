@@ -1,7 +1,10 @@
 # NAME: ArknightsJP
 # DESC: 明日方舟日服
 domain_set:
+  # 日服 PC 启动器安装包 CDN
   - launcher-pkg-ark-jp.yo-star.com
 domain_suffix_set:
+  # 日服官网、配置服 (ak-conf) 与游戏主服 (gs)
   - arknights.jp
+  # 日服热更新与静态资源包 CDN
   - ark-jp-static-online.yo-star.com

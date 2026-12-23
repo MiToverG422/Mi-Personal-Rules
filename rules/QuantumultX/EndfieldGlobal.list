@@ -1,5 +1,9 @@
 # NAME: EndfieldGlobal
 # DESC: 明日方舟：终末地国际服
+
+# 终末地国际服官网与活动页
 HOST,endfield.gryphline.com,EndfieldGlobal
+# 终末地国际服游戏内公告、抽卡记录与活动 WebView
 HOST,ef-webview.gryphline.com,EndfieldGlobal
+# 终末地国际服游戏本体与资源包 CDN
 HOST-SUFFIX,beyond.hg-cdn.com,EndfieldGlobal

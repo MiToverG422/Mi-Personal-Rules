@@ -1,5 +1,9 @@
 # NAME: ArknightsJP
 # DESC: 明日方舟日服
+
+# 日服官网、配置服 (ak-conf) 与游戏主服 (gs)
 DOMAIN-SUFFIX,arknights.jp
+# 日服热更新与静态资源包 CDN
 DOMAIN-SUFFIX,ark-jp-static-online.yo-star.com
+# 日服 PC 启动器安装包 CDN
 DOMAIN,launcher-pkg-ark-jp.yo-star.com

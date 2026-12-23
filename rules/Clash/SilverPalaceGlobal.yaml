@@ -1,5 +1,7 @@
 # NAME: SilverPalaceGlobal
 # DESC: 白银之城国际服
 payload:
+  # 白银之城国际服游戏服务、热更新 (hotupdate)、抽卡记录与资源 CDN (spcdnprod)
   - DOMAIN-SUFFIX,silverpalacegame.com
+  # 发行商 Elementa 官网、账号登录 (login / usercenter)、合规校验与客服
   - DOMAIN-SUFFIX,elementagames.com

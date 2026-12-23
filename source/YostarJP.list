@@ -1,4 +1,7 @@
 # NAME: YostarJP
 # DESC: 悠星日服
+
+# 悠星日本官网与账号中心 (account)
 DOMAIN-SUFFIX,yostar.co.jp
+# 悠星日服多款游戏共用登录 SDK 接口
 DOMAIN,jp-sdk-api.yostarplat.com

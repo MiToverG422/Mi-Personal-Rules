@@ -2,5 +2,7 @@
 # DESC: Supercell 国服平台
 # OUTBOUND: direct
 domain_suffix_set:
+  # Supercell 国服游戏资源与服务端主域
   - supercellgame.cn
+  # Supercell 国服客服与游戏内帮助 WebView
   - supercellsupport.cn

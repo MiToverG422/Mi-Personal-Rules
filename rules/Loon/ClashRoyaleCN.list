@@ -1,6 +1,10 @@
 # NAME: ClashRoyaleCN
 # DESC: 皇室战争国服
 # OUTBOUND: direct
+
+# 皇室战争国服资源 CDN
 DOMAIN-SUFFIX,cr-cdn.supercellgame.cn
+# 皇室战争国服客户端域名
 DOMAIN-SUFFIX,clashroyaleapp.cn
+# 皇室战争国服官网（腾讯代理）
 DOMAIN,clashroyale.qq.com

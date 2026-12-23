@@ -2,5 +2,7 @@
 # DESC: Supercell 国服平台
 # OUTBOUND: direct
 payload:
+  # Supercell 国服游戏资源与服务端主域
   - DOMAIN-SUFFIX,supercellgame.cn
+  # Supercell 国服客服与游戏内帮助 WebView
   - DOMAIN-SUFFIX,supercellsupport.cn

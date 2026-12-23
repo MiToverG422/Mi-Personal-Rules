@@ -1,7 +1,10 @@
 # NAME: EndfieldGlobal
 # DESC: 明日方舟：终末地国际服
 domain_set:
+  # 终末地国际服官网与活动页
   - endfield.gryphline.com
+  # 终末地国际服游戏内公告、抽卡记录与活动 WebView
   - ef-webview.gryphline.com
 domain_suffix_set:
+  # 终末地国际服游戏本体与资源包 CDN
   - beyond.hg-cdn.com

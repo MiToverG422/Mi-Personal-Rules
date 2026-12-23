@@ -2,7 +2,9 @@
 # DESC: 鹰角网络国服平台
 # OUTBOUND: direct
 domain_suffix_set:
+  # 鹰角网络国服主域（通行证、登录 SDK、官网与启动器）
   - hypergryph.com
   - hypergryph.cn
   - hypergryph.com.cn
+  # 鹰角网络国服通用资源与更新包 CDN
   - hycdn.cn

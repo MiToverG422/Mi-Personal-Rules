@@ -1,6 +1,8 @@
 # NAME: YostarJP
 # DESC: 悠星日服
 domain_set:
+  # 悠星日服多款游戏共用登录 SDK 接口
   - jp-sdk-api.yostarplat.com
 domain_suffix_set:
+  # 悠星日本官网与账号中心 (account)
   - yostar.co.jp

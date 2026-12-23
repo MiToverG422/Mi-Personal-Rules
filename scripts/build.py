@@ -9,6 +9,7 @@ import shutil
 import subprocess
 import sys
 from pathlib import Path
+from typing import NamedTuple
 
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE_DIR = ROOT / "source"
@@ -17,6 +18,8 @@ README_PATH = ROOT / "README.md"
 
 TABLE_START = "<!-- RULES_TABLE_START -->"
 TABLE_END = "<!-- RULES_TABLE_END -->"
+
+META_PREFIXES = ("# NAME:", "# DESC:", "# OUTBOUND:")
 
 CLASSICAL_CLIENTS = ("Loon", "Surge", "Shadowrocket", "Surfboard")
 YAML_PAYLOAD_CLIENTS = ("Clash", "Mihomo", "Stash")
@@ -47,9 +50,17 @@ QX_TYPE_MAP = {
 }
 
 
-def parse_source(path: Path) -> tuple[list[str], list[tuple[str, str, list[str]]]]:
+class RuleEntry(NamedTuple):
+    rtype: str
+    value: str
+    extras: list[str]
+    comments: list[str]
+
+
+def parse_source(path: Path) -> tuple[list[str], list[RuleEntry]]:
     headers: list[str] = []
-    entries: list[tuple[str, str, list[str]]] = []
+    entries: list[RuleEntry] = []
+    pending_comments: list[str] = []
     seen: set[tuple[str, str]] = set()
     in_header = True
 
@@ -59,10 +70,14 @@ def parse_source(path: Path) -> tuple[list[str], list[tuple[str, str, list[str]]
         line = raw.strip()
         if not line:
             in_header = False
+            pending_comments.clear()
             continue
         if line.startswith("#"):
-            if in_header:
+            if in_header and line.upper().startswith(META_PREFIXES):
                 headers.append(line)
+            else:
+                in_header = False
+                pending_comments.append(line)
             continue
         in_header = False
         parts = [p.strip() for p in line.split(",")]
@@ -87,10 +102,12 @@ def parse_source(path: Path) -> tuple[list[str], list[tuple[str, str, list[str]]
                 f"{path.name}:{lineno}: unexpected IP extra field(s) {extras!r}"
             )
         key = (rtype, value)
+        comments = pending_comments
+        pending_comments = []
         if key in seen:
             continue
         seen.add(key)
-        entries.append((rtype, value, extras))
+        entries.append(RuleEntry(rtype, value, extras, comments))
 
     return headers, entries
 
@@ -121,48 +138,52 @@ def extract_meta(name: str, headers: list[str]) -> tuple[str, str]:
     return desc, outbound
 
 
-def format_classical(
-    headers: list[str], entries: list[tuple[str, str, list[str]]]
-) -> str:
+def format_classical(headers: list[str], entries: list[RuleEntry]) -> str:
     lines = list(headers)
-    for rtype, value, extras in entries:
-        lines.append(",".join([rtype, value, *extras]))
+    if headers and entries:
+        lines.append("")
+    for e in entries:
+        lines.extend(e.comments)
+        lines.append(",".join([e.rtype, e.value, *e.extras]))
     return "\n".join(lines) + "\n"
 
 
 def format_quantumultx(
-    name: str, headers: list[str], entries: list[tuple[str, str, list[str]]]
+    name: str, headers: list[str], entries: list[RuleEntry]
 ) -> str:
     lines = list(headers)
-    for rtype, value, extras in entries:
-        qx_type = QX_TYPE_MAP.get(rtype)
+    body: list[str] = []
+    for e in entries:
+        qx_type = QX_TYPE_MAP.get(e.rtype)
         if not qx_type:
             continue
-        row = [qx_type, value, name]
-        if any(e.lower() == "no-resolve" for e in extras) and qx_type in {
+        row = [qx_type, e.value, name]
+        if any(x.lower() == "no-resolve" for x in e.extras) and qx_type in {
             "IP-CIDR",
             "IP6-CIDR",
             "IP-ASN",
         }:
             row.append("no-resolve")
-        lines.append(",".join(row))
+        body.extend(e.comments)
+        body.append(",".join(row))
+    if headers and body:
+        lines.append("")
+    lines.extend(body)
     return "\n".join(lines) + "\n"
 
 
-def format_yaml_payload(
-    headers: list[str], entries: list[tuple[str, str, list[str]]]
-) -> str:
+def format_yaml_payload(headers: list[str], entries: list[RuleEntry]) -> str:
     lines = list(headers)
     lines.append("payload:")
-    for rtype, value, extras in entries:
-        lines.append(f"  - {','.join([rtype, value, *extras])}")
+    for e in entries:
+        for c in e.comments:
+            lines.append(f"  {c}")
+        lines.append(f"  - {','.join([e.rtype, e.value, *e.extras])}")
     return "\n".join(lines) + "\n"
 
 
-def format_egern(
-    headers: list[str], entries: list[tuple[str, str, list[str]]]
-) -> str:
-    buckets: dict[str, list[str]] = {
+def format_egern(headers: list[str], entries: list[RuleEntry]) -> str:
+    buckets: dict[str, list[tuple[str, list[str]]]] = {
         "domain_set": [],
         "domain_suffix_set": [],
         "domain_keyword_set": [],
@@ -186,22 +207,24 @@ def format_egern(
         "URL-REGEX": "url_regex_set",
         "USER-AGENT": "user_agent_set",
     }
-    for rtype, value, _ in entries:
-        target = key_map.get(rtype)
+    for e in entries:
+        target = key_map.get(e.rtype)
         if target:
-            buckets[target].append(value)
+            buckets[target].append((e.value, e.comments))
 
     lines = list(headers)
     for key, values in buckets.items():
         if not values:
             continue
         lines.append(f"{key}:")
-        for v in values:
+        for v, comments in values:
+            for c in comments:
+                lines.append(f"  {c}")
             lines.append(f"  - {v}")
     return "\n".join(lines) + "\n"
 
 
-def format_singbox(entries: list[tuple[str, str, list[str]]]) -> str:
+def format_singbox(entries: list[RuleEntry]) -> str:
     buckets: dict[str, list[str]] = {
         "domain": [],
         "domain_suffix": [],
@@ -219,10 +242,10 @@ def format_singbox(entries: list[tuple[str, str, list[str]]]) -> str:
         "IP-CIDR6": "ip_cidr",
         "PROCESS-NAME": "process_name",
     }
-    for rtype, value, _ in entries:
-        target = key_map.get(rtype)
+    for e in entries:
+        target = key_map.get(e.rtype)
         if target:
-            buckets[target].append(value)
+            buckets[target].append(e.value)
 
     # Separate rule objects inside `rules` evaluate as logical OR in sing-box.
     rules = [{key: values} for key, values in buckets.items() if values]
@@ -233,23 +256,21 @@ def format_singbox(entries: list[tuple[str, str, list[str]]]) -> str:
     return json.dumps(data, ensure_ascii=False, indent=2) + "\n"
 
 
-def format_v2ray(
-    outbound: str, entries: list[tuple[str, str, list[str]]]
-) -> str:
+def format_v2ray(outbound: str, entries: list[RuleEntry]) -> str:
     domains: list[str] = []
     ips: list[str] = []
-    for rtype, value, _ in entries:
-        if rtype == "DOMAIN":
-            domains.append(f"full:{value}")
-        elif rtype == "DOMAIN-SUFFIX":
-            domains.append(f"domain:{value}")
-        elif rtype == "DOMAIN-KEYWORD":
+    for e in entries:
+        if e.rtype == "DOMAIN":
+            domains.append(f"full:{e.value}")
+        elif e.rtype == "DOMAIN-SUFFIX":
+            domains.append(f"domain:{e.value}")
+        elif e.rtype == "DOMAIN-KEYWORD":
             # Plaintext without prefix is official V2Ray/Xray substring matching.
-            domains.append(value)
-        elif rtype == "DOMAIN-REGEX":
-            domains.append(f"regexp:{value}")
-        elif rtype in {"IP-CIDR", "IP-CIDR6"}:
-            ips.append(value)
+            domains.append(e.value)
+        elif e.rtype == "DOMAIN-REGEX":
+            domains.append(f"regexp:{e.value}")
+        elif e.rtype in {"IP-CIDR", "IP-CIDR6"}:
+            ips.append(e.value)
 
     # Separate domain and ip rule objects so they match as OR instead of AND.
     rules: list[dict[str, object]] = []

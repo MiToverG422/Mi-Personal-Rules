@@ -2,5 +2,7 @@
 # DESC: 鹰角国服社区森空岛
 # OUTBOUND: direct
 payload:
+  # 森空岛主域与社区 API (zonai)
   - DOMAIN-SUFFIX,skland.com
+  # 森空岛社区图片与前端静态资源 CDN
   - DOMAIN-SUFFIX,bbs.hycdn.cn

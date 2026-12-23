@@ -1,10 +1,18 @@
 # NAME: ArknightsCN
 # DESC: 明日方舟国服
 # OUTBOUND: direct
+
+# 国服早期/跳转域名
 HOST-SUFFIX,arknights.cn,ArknightsCN
+# 国服官网
 HOST,ak.hypergryph.com,ArknightsCN
+# 国服客户端配置与版本检查接口
 HOST,ak-conf.hypergryph.com,ArknightsCN
+# 官服游戏主服务器
 HOST,ak-gs-gf.hypergryph.com,ArknightsCN
+# B服游戏主服务器
 HOST,ak-gs-b.hypergryph.com,ArknightsCN
+# 国服公告与静态文件服务器
 HOST,ak-fs.hypergryph.com,ArknightsCN
+# 国服热更新与资源包 CDN
 HOST-SUFFIX,ak.hycdn.cn,ArknightsCN

@@ -2,7 +2,9 @@
 # DESC: 鹰角网络国服平台
 # OUTBOUND: direct
 payload:
+  # 鹰角网络国服主域（通行证、登录 SDK、官网与启动器）
   - DOMAIN-SUFFIX,hypergryph.com
   - DOMAIN-SUFFIX,hypergryph.cn
   - DOMAIN-SUFFIX,hypergryph.com.cn
+  # 鹰角网络国服通用资源与更新包 CDN
   - DOMAIN-SUFFIX,hycdn.cn

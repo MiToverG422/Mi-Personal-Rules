@@ -2,10 +2,17 @@
 # DESC: 明日方舟国服
 # OUTBOUND: direct
 payload:
+  # 国服早期/跳转域名
   - DOMAIN-SUFFIX,arknights.cn
+  # 国服官网
   - DOMAIN,ak.hypergryph.com
+  # 国服客户端配置与版本检查接口
   - DOMAIN,ak-conf.hypergryph.com
+  # 官服游戏主服务器
   - DOMAIN,ak-gs-gf.hypergryph.com
+  # B服游戏主服务器
   - DOMAIN,ak-gs-b.hypergryph.com
+  # 国服公告与静态文件服务器
   - DOMAIN,ak-fs.hypergryph.com
+  # 国服热更新与资源包 CDN
   - DOMAIN-SUFFIX,ak.hycdn.cn

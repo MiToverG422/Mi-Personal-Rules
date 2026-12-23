@@ -1,5 +1,8 @@
 # NAME: SilverPalaceCN
 # DESC: 白银之城国服
 # OUTBOUND: direct
+
+# 白银之城国服官网
 HOST-SUFFIX,silverpalace.cn,SilverPalaceCN
+# 白银之城乐元素官方入口页
 HOST,silverpalace.leyuansu.com,SilverPalaceCN

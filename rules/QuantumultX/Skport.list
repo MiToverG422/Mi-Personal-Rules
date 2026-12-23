@@ -1,3 +1,5 @@
 # NAME: Skport
 # DESC: 鹰角海外社区 SKPORT
+
+# SKPORT 海外社区主域、API (zonai / web-api) 与静态资源
 HOST-SUFFIX,skport.com,Skport

@@ -2,5 +2,7 @@
 # DESC: 白银之城国服
 # OUTBOUND: direct
 payload:
+  # 白银之城国服官网
   - DOMAIN-SUFFIX,silverpalace.cn
+  # 白银之城乐元素官方入口页
   - DOMAIN,silverpalace.leyuansu.com
